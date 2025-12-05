@@ -12,3 +12,6 @@
 /.env
 /.env.dev
 /LICENSE
+
+/bolt.db
+/docs/my-notes.md
