@@ -7,6 +7,7 @@ use App\Repository\ManufacturerRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: ManufacturerRepository::class)]
 #[ApiResource]
@@ -17,15 +18,19 @@ class Manufacturer
     #[ORM\Column]
     private ?int $id = null;
 
+    #[Assert\NotBlank]
     #[ORM\Column(length: 32)]
     private string $name = '';
 
+    #[Assert\NotBlank]
     #[ORM\Column(length: 255)]
     private string $description = '';
 
+    #[Assert\NotBlank]
     #[ORM\Column(length: 6)]
-    private ?string $countryCode = '';
+    private string $countryCode = '';
 
+    #[Assert\NotNull]
     #[ORM\Column(nullable: true)]
     private ?\DateTime $listedDate = null;
 
@@ -69,7 +74,7 @@ class Manufacturer
         return $this;
     }
 
-    public function getCountryCode(): ?string
+    public function getCountryCode(): string
     {
         return $this->countryCode;
     }

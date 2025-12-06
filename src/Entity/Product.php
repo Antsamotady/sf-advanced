@@ -5,6 +5,7 @@ namespace App\Entity;
 use ApiPlatform\Metadata\ApiResource;
 use App\Repository\ProductRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: ProductRepository::class)]
 #[ApiResource]
@@ -15,12 +16,15 @@ class Product
     #[ORM\Column]
     private ?int $id = null;
 
+    #[Assert\NotBlank]
     #[ORM\Column(length: 16)]
     private string $name = '';
 
+    #[Assert\NotBlank]
     #[ORM\Column(length: 255)]
     private string $description = '';
 
+    #[Assert\NotNull]
     #[ORM\Column(nullable: true)]
     private ?\DateTime $issueDate = null;
 
