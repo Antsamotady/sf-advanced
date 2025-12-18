@@ -8,6 +8,7 @@ use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Patch;
 use Doctrine\ORM\Mapping as ORM;
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\GetCollection;
 use App\Repository\ManufacturerRepository;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -16,8 +17,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: ManufacturerRepository::class)]
 #[ApiResource(
-    operations: [
-        'collection_get' => new Get(),
+    operations: [ // In API Platform 4.x, each operation must be explicitly defined
+        'collection_get' => new GetCollection(),
         'collection_post' => new Post(),
         'item_get' => new Get(),
         'item_put' => new Put(),

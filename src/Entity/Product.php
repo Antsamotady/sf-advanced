@@ -2,10 +2,12 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\Link;
 use Doctrine\ORM\Mapping as ORM;
 use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiResource;
 use App\Repository\ProductRepository;
+use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
 use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
 use Symfony\Component\Serializer\Attribute\Groups;
@@ -16,17 +18,35 @@ use Symfony\Component\Validator\Constraints as Assert;
     normalizationContext: ['groups' => ['product.read']],
     denormalizationContext: ['groups' => ['product.write']],
 )]
+#[ApiResource(
+    uriTemplate: '/manufacturers/{id}/products',
+    uriVariables: [
+        'id' => new Link(
+            fromClass: Manufacturer::class,
+            fromProperty: 'products'
+        )
+    ],
+    operations: [new GetCollection()]
+)]
 #[ApiFilter(
     SearchFilter::class,
     properties: [
         'name' => 'partial',
         'description' => 'partial',
-        'manufacturer.countryCode' => 'exact'
+        'manufacturer.countryCode' => 'exact',
+        'manufacturer.id' => 'exact'
     ]
 )]
 #[ApiFilter(
     OrderFilter::class,
-    properties: ['issueDate']
+    properties: [
+        'issueDate' => [
+            'default_direcion' => 'desc'
+        ],
+        'name' => [
+            'default_direction' => 'asc'
+        ]
+    ]
 )]
 class Product
 {
@@ -46,11 +66,11 @@ class Product
     private string $description = '';
 
     #[Assert\NotNull]
-    #[Groups(['product.read'])]
+    #[Groups(['product.read', 'product.write'])]
     #[ORM\Column(nullable: true)]
     private ?\DateTime $issueDate = null;
 
-    #[Groups(['product.read'])]
+    #[Groups(['product.read', 'product.write'])]
     #[ORM\ManyToOne(inversedBy: 'products')]
     private ?Manufacturer $manufacturer = null;
 
