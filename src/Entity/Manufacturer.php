@@ -2,15 +2,27 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\Put;
+use ApiPlatform\Metadata\Post;
+use ApiPlatform\Metadata\Patch;
+use Doctrine\ORM\Mapping as ORM;
 use ApiPlatform\Metadata\ApiResource;
 use App\Repository\ManufacturerRepository;
-use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
-use Doctrine\ORM\Mapping as ORM;
+use Doctrine\Common\Collections\ArrayCollection;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: ManufacturerRepository::class)]
-#[ApiResource]
+#[ApiResource(
+    operations: [
+        'collection_get' => new Get(),
+        'collection_post' => new Post(),
+        'item_get' => new Get(),
+        'item_put' => new Put(),
+        'item_patch' => new Patch(),
+    ]
+)]
 class Manufacturer
 {
     #[ORM\Id]
