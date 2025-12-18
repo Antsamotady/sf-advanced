@@ -17,6 +17,7 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ApiResource(
     normalizationContext: ['groups' => ['product.read']],
     denormalizationContext: ['groups' => ['product.write']],
+    paginationItemsPerPage: 5
 )]
 #[ApiResource(
     uriTemplate: '/manufacturers/{id}/products',

@@ -27,5 +27,4 @@
 ###> phpunit/phpunit ###
 /phpunit.xml
 /.phpunit.cache/
-/phpunit.dist.xml
 ###< phpunit/phpunit ###
