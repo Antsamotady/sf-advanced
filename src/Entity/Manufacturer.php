@@ -21,7 +21,8 @@ use Symfony\Component\Validator\Constraints as Assert;
         'item_get' => new Get(),
         'item_put' => new Put(),
         'item_patch' => new Patch(),
-    ]
+    ],
+    paginationItemsPerPage: 5 // Override global pagination for this specific resource
 )]
 class Manufacturer
 {
