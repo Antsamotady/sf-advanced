@@ -13,8 +13,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: ProductRepository::class)]
 #[ApiResource(
-    normalizationContext: ['groups' => ['read']],
-    denormalizationContext: ['groups' => ['write']],
+    normalizationContext: ['groups' => ['product.read']],
+    denormalizationContext: ['groups' => ['product.write']],
 )]
 #[ApiFilter(
     SearchFilter::class,
@@ -36,21 +36,21 @@ class Product
     private ?int $id = null;
 
     #[Assert\NotBlank]
-    #[Groups(['read', 'write'])]
+    #[Groups(['product.read', 'product.write'])]
     #[ORM\Column(length: 16)]
     private string $name = '';
 
     #[Assert\NotBlank]
-    #[Groups(['read', 'write'])]
+    #[Groups(['product.read', 'product.write'])]
     #[ORM\Column(length: 255)]
     private string $description = '';
 
     #[Assert\NotNull]
-    #[Groups(['read'])]
+    #[Groups(['product.read'])]
     #[ORM\Column(nullable: true)]
     private ?\DateTime $issueDate = null;
 
-    #[Groups(['read'])]
+    #[Groups(['product.read'])]
     #[ORM\ManyToOne(inversedBy: 'products')]
     private ?Manufacturer $manufacturer = null;
 
