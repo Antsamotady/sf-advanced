@@ -8,10 +8,14 @@ use ApiPlatform\Metadata\ApiResource;
 use App\Repository\ProductRepository;
 use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
 use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
+use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: ProductRepository::class)]
-#[ApiResource]
+#[ApiResource(
+    normalizationContext: ['groups' => ['read']],
+    denormalizationContext: ['groups' => ['write']],
+)]
 #[ApiFilter(
     SearchFilter::class,
     properties: [
@@ -32,17 +36,21 @@ class Product
     private ?int $id = null;
 
     #[Assert\NotBlank]
+    #[Groups(['read', 'write'])]
     #[ORM\Column(length: 16)]
     private string $name = '';
 
     #[Assert\NotBlank]
+    #[Groups(['read', 'write'])]
     #[ORM\Column(length: 255)]
     private string $description = '';
 
     #[Assert\NotNull]
+    #[Groups(['read'])]
     #[ORM\Column(nullable: true)]
     private ?\DateTime $issueDate = null;
 
+    #[Groups(['read'])]
     #[ORM\ManyToOne(inversedBy: 'products')]
     private ?Manufacturer $manufacturer = null;
 
