@@ -42,35 +42,38 @@ class ProductsTest extends ApiTestCase
         $this->assertCount(5, $response->toArray()['member']);
     }
 
-    // public function testPagination(): void
-    // {
-    //     $response = static::createClient()->request('GET', '/api/products?page=2');
+    public function testPagination(): void
+    {
+        static::createClient()->request('GET', '/api/products?page=2');
 
-    //     $this->assertJsonContains([
-    //         'view'       => [
-    //             '@id'            => '/api/products?page=2',
-    //             '@type'          => 'PartialCollectionView',
-    //             'first'    => '/api/products?page=1',
-    //             'last'     => '/api/products?page=20',
-    //             'previous' => '/api/products?page=1',
-    //             'next'     => '/api/products?page=3',
-    //         ],
-    //     ]);
-    // }
+        $this->assertJsonContains([
+            'view'       => [
+                '@id'            => '/api/products?page=2',
+                '@type'          => 'PartialCollectionView',
+                'first'    => '/api/products?page=1',
+                'last'     => '/api/products?page=20',
+                'previous' => '/api/products?page=1',
+                'next'     => '/api/products?page=3',
+            ],
+        ]);
+    }
 
     // public function testCreateProduct(): void
     // {
     //     static::createClient()->request('POST', '/api/products', [
+    //         'headers' => [
+    //             'Content-Type' => 'application/ld+json',
+    //         ],
     //         'json' => [
     //             'mpn'          => '1234',
     //             'name'         => 'A Test Product',
     //             'description'  => 'A Test Description',
     //             'issueDate'    => '1985-07-31',
-    //             'manufacturer' => '/api/manufacturers/1',
+    //             'manufacturer' => '/api/manufacturers/133',
     //         ]
     //     ]);
 
-    //     $this->assertResponseStatusCodeSame(201);
+    //      $this->assertResponseStatusCodeSame(201);
 
     //     $this->assertResponseHeaderSame(
     //         'content-type', 'application/ld+json; charset=utf-8'
@@ -84,39 +87,39 @@ class ProductsTest extends ApiTestCase
     //     ]);
     // }
 
-    // public function testUpdateProduct(): void
-    // {
-    //     $client = static::createClient();
+    public function testUpdateProduct(): void
+    {
+        $client = static::createClient();
 
-    //     $client->request('PUT', '/api/products/1', ['json' => [
-    //         'description' => 'An updated description',
-    //     ]]);
+        $client->request('PUT', '/api/products/1', ['json' => [
+            'description' => 'An updated description',
+        ]]);
 
-    //     $this->assertResponseIsSuccessful();
-    //     $this->assertJsonContains([
-    //         '@id'         => '/api/products/1',
-    //         'description' => 'An updated description',
-    //     ]);
-    // }
+        $this->assertResponseIsSuccessful();
+        $this->assertJsonContains([
+            '@id'         => '/api/products/1',
+            'description' => 'An updated description',
+        ]);
+    }
 
-    // public function testCreateInvalidProduct(): void
-    // {
-    //     static::createClient()->request('POST', '/api/products', ['json' => [
-    //         'mpn'          => '1234',
-    //         'name'         => 'A Test Product',
-    //         'description'  => 'A Test Description',
-    //         'issueDate'    => '1985-07-31',
-    //         'manufacturer' => null,
-    //     ]]);
+    public function testCreateInvalidProduct(): void
+    {
+        static::createClient()->request('POST', '/api/products', ['json' => [
+            'mpn'          => '1234',
+            'name'         => 'A Test Product',
+            'description'  => 'A Test Description',
+            'issueDate'    => '1985-07-31',
+            'manufacturer' => null,
+        ]]);
 
-    //     $this->assertResponseStatusCodeSame(422);
-    //     $this->assertResponseHeaderSame('content-type', 'application/ld+json; charset=utf-8');
+        $this->assertResponseStatusCodeSame(422);
+        $this->assertResponseHeaderSame('content-type', 'application/ld+json; charset=utf-8');
 
-    //     $this->assertJsonContains([
-    //         '@context'          => '/api/contexts/ConstraintViolationList',
-    //         '@type'             => 'ConstraintViolationList',
-    //         'title'       => 'An error occurred',
-    //         'description' => 'manufacturer: This value should not be null.',
-    //     ]);
-    // }
+        $this->assertJsonContains([
+            '@context'          => '/api/contexts/ConstraintViolationList',
+            '@type'             => 'ConstraintViolationList',
+            'title'       => 'An error occurred',
+            'description' => 'manufacturer: This value should not be null.',
+        ]);
+    }
 }

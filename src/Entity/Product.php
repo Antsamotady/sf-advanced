@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\Put;
 use ApiPlatform\Metadata\Link;
 use Doctrine\ORM\Mapping as ORM;
 use ApiPlatform\Metadata\ApiFilter;
@@ -27,7 +28,7 @@ use Symfony\Component\Validator\Constraints as Assert;
             fromProperty: 'products'
         )
     ],
-    operations: [new GetCollection()]
+    operations: [new GetCollection(), new Put()]
 )]
 #[ApiFilter(
     SearchFilter::class,
@@ -75,6 +76,7 @@ class Product
     #[ORM\ManyToOne(inversedBy: 'products')]
     private ?Manufacturer $manufacturer = null;
 
+    #[Groups(['product.read', 'product.write'])]
     #[ORM\Column(length: 12, nullable: true)]
     private ?string $mpn = null;
 
