@@ -57,7 +57,7 @@ class Product
 
     #[Assert\NotBlank]
     #[Groups(['product.read', 'product.write'])]
-    #[ORM\Column(length: 16)]
+    #[ORM\Column(length: 128)]
     private string $name = '';
 
     #[Assert\NotBlank]
@@ -73,6 +73,9 @@ class Product
     #[Groups(['product.read', 'product.write'])]
     #[ORM\ManyToOne(inversedBy: 'products')]
     private ?Manufacturer $manufacturer = null;
+
+    #[ORM\Column(length: 12, nullable: true)]
+    private ?string $mpn = null;
 
     public function getId(): ?int
     {
@@ -123,6 +126,18 @@ class Product
     public function setManufacturer(?Manufacturer $manufacturer): static
     {
         $this->manufacturer = $manufacturer;
+
+        return $this;
+    }
+
+    public function getMpn(): ?string
+    {
+        return $this->mpn;
+    }
+
+    public function setMpn(?string $mpn): static
+    {
+        $this->mpn = $mpn;
 
         return $this;
     }
