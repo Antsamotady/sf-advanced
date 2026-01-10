@@ -1550,6 +1550,14 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     fixtures_path?: list<scalar|null|Param>,
  *     root_dirs?: list<scalar|null|Param>,
  * }
+ * @psalm-type WebProfilerConfig = array{
+ *     toolbar?: bool|array{ // Profiler toolbar configuration
+ *         enabled?: bool|Param, // Default: false
+ *         ajax_replace?: bool|Param, // Replace toolbar on AJAX requests // Default: false
+ *     },
+ *     intercept_redirects?: bool|Param, // Default: false
+ *     excluded_ajax_paths?: scalar|null|Param, // Default: "^/((index|app(_[\\w]+)?)\\.php/)?_wdt"
+ * }
  * @psalm-type ConfigType = array{
  *     imports?: ImportsConfig,
  *     parameters?: ParametersConfig,
@@ -1576,6 +1584,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         nelmio_alice?: NelmioAliceConfig,
  *         fidry_alice_data_fixtures?: FidryAliceDataFixturesConfig,
  *         hautelook_alice?: HautelookAliceConfig,
+ *         web_profiler?: WebProfilerConfig,
  *     },
  *     "when@prod"?: array{
  *         imports?: ImportsConfig,
@@ -1603,6 +1612,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         nelmio_alice?: NelmioAliceConfig,
  *         fidry_alice_data_fixtures?: FidryAliceDataFixturesConfig,
  *         hautelook_alice?: HautelookAliceConfig,
+ *         web_profiler?: WebProfilerConfig,
  *     },
  *     ...<string, ExtensionType|array{ // extra keys must follow the when@%env% pattern or match an extension alias
  *         imports?: ImportsConfig,
