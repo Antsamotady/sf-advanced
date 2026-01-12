@@ -1,0 +1,15 @@
+App\Entity\User:
+  user_1:
+    email: 'admin@example.com'
+    password: 'admin123'
+    roles: ['ROLE_ADMIN', 'ROLE_USER']
+  
+  user_2:
+    email: 'user@example.com'
+    password: 'user123'
+    roles: ['ROLE_USER']
+  
+  user_3:
+    email: 'editor@example.com'
+    password: 'editor123'
+    roles: ['ROLE_EDITOR', 'ROLE_USER']
