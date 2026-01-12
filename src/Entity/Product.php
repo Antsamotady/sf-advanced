@@ -6,12 +6,12 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\Put;
 use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Post;
+use ApiPlatform\Metadata\Patch;
 use Doctrine\ORM\Mapping as ORM;
 use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiResource;
 use App\Repository\ProductRepository;
 use ApiPlatform\Metadata\GetCollection;
-use Symfony\Bundle\SecurityBundle\Security;
 use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
 use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
 use Symfony\Component\Serializer\Attribute\Groups;
@@ -23,15 +23,25 @@ use Symfony\Component\Validator\Constraints as Assert;
     denormalizationContext: ['groups' => ['product.write']],
     paginationItemsPerPage: 5,
     operations: [
-        new Get(),
-        new GetCollection(),
+        new Get(
+            security: "is_granted('ROLE_ADMIN') or object.getOwner() == user",
+            securityMessage: 'You can only view your own products.'
+        ),
+        new GetCollection(
+            security: "is_granted('ROLE_ADMIN')",
+            securityMessage: 'Only admins can list all products.'
+        ),
         new Post(
             security: "is_granted('ROLE_ADMIN')",
             securityMessage: 'Only admins can create products.'
         ),
         new Put(
-            security: "is_granted('ROLE_ADMIN')",
-            securityMessage: 'Only admins can update products.'
+            security: "is_granted('ROLE_ADMIN') or object.getOwner() == user",
+            securityMessage: 'You can only update your own products.'
+        ),
+        new Patch(
+            security: "is_granted('ROLE_ADMIN') or object.getOwner() == user",
+            securityMessage: 'You can only update your own products.'
         ),
     ]
 )]
@@ -95,6 +105,10 @@ class Product
     #[ORM\Column(length: 12, nullable: true)]
     private ?string $mpn = null;
 
+    #[Groups(['product.read', 'product.write'])]
+    #[ORM\ManyToOne(inversedBy: 'products')]
+    private ?User $owner = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -156,6 +170,18 @@ class Product
     public function setMpn(?string $mpn): static
     {
         $this->mpn = $mpn;
+
+        return $this;
+    }
+
+    public function getOwner(): ?User
+    {
+        return $this->owner;
+    }
+
+    public function setOwner(?User $owner): static
+    {
+        $this->owner = $owner;
 
         return $this;
     }
