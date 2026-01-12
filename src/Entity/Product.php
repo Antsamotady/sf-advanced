@@ -2,13 +2,16 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\Put;
 use ApiPlatform\Metadata\Link;
+use ApiPlatform\Metadata\Post;
 use Doctrine\ORM\Mapping as ORM;
 use ApiPlatform\Metadata\ApiFilter;
 use ApiPlatform\Metadata\ApiResource;
 use App\Repository\ProductRepository;
 use ApiPlatform\Metadata\GetCollection;
+use Symfony\Bundle\SecurityBundle\Security;
 use ApiPlatform\Doctrine\Orm\Filter\OrderFilter;
 use ApiPlatform\Doctrine\Orm\Filter\SearchFilter;
 use Symfony\Component\Serializer\Attribute\Groups;
@@ -18,7 +21,19 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ApiResource(
     normalizationContext: ['groups' => ['product.read']],
     denormalizationContext: ['groups' => ['product.write']],
-    paginationItemsPerPage: 5
+    paginationItemsPerPage: 5,
+    operations: [
+        new Get(),
+        new GetCollection(),
+        new Post(
+            security: "is_granted('ROLE_ADMIN')",
+            securityMessage: 'Only admins can create products.'
+        ),
+        new Put(
+            security: "is_granted('ROLE_ADMIN')",
+            securityMessage: 'Only admins can update products.'
+        ),
+    ]
 )]
 #[ApiResource(
     uriTemplate: '/manufacturers/{id}/products',
