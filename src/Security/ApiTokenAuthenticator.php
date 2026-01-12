@@ -31,7 +31,10 @@ class ApiTokenAuthenticator extends AbstractAuthenticator
      */
     public function supports(Request $request): ?bool
     {
-        return $request->headers->has('x-api-token');
+        // simple
+        // return $request->headers->has('x-api-token');
+        // more secure
+        return str_starts_with($request->getPathInfo(), '/api');
     }
 
     public function authenticate(Request $request): Passport
